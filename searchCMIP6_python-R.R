@@ -15,3 +15,7 @@ py_config()
 
 ## Indices
 esgf$conf$set(indices = reticulate::dict('discovery.east.esgf.io' = F, 'discovery.west.esgf.io' = F, 'esgf.ceda.ac.uk' = T, 'esgf-data.dkrz.de' = T))
+
+# Parameters --------------------------------------------------------------
+vars <- c('tos', 'sos', 'phos', 'o2os', 'chlos')
+expr <- c('historical', 'ssp370')
