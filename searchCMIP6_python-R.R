@@ -72,4 +72,5 @@ avlb <- srch %>%
 ## Tabla modelo por variable
 avlb %>%
   mutate(vlue = as.character(glue('{member_id} ({grid_label})'))) %>%
-  dplyr::select(source_id, variable_id, vlue)
+  dplyr::select(source_id, variable_id, vlue) %>%
+  pivot_wider(names_from = variable_id, values_from = vlue) 
