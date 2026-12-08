@@ -28,7 +28,20 @@ expr <- c('historical', 'ssp370')
 
 #srch.cmip <- function(vari, expr = c('historical', 'ssp370')){
   
+  ## To start
+  cat('To search: ', vari, '\n')
+  ctl <- esgf$ESGFCatalog()
   
+  ## Busqueda
+  rsl <- tryCatch({
+    ctl$search(project = 'CMIP6', experiment_id = expr, table_id = 'Omon', variable_id = vari, quiet = T)
+    col <- c('source_id', 'experiment_id', 'member_id', 'variable_id', 'grid_label')
+    dfr <- reticulate::py_get_attr(ctl, 'df')$to_dict('list')
+    map(col, ~ as.character(unlist(dfr[[.x]]))) %>% setNames(col) %>% as_tibble()
+  }, error = function(e){
+    cat('No results or error: ', conditionMessage(e), '\n')
+    tibble()
+  })
   
 #}
 
