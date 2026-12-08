@@ -60,5 +60,8 @@ srch %>%
   distinct(source_id, variable_id, member_id, grid_label, experiment_id) %>%
   group_by(source_id, variable_id, member_id, grid_label) %>%
   filter(all(expr %in% experiment_id)) %>%
-  ungroup()
+  ungroup() %>%
+  distinct(source_id, variable_id, member_id, grid_label) %>%
+  mutate(rnum = str_extract(member_id, '(?<=^r)\\d+') %>% as.numeric(),
+         fnum = str_extract(member_id, '(?<=f)\\d+$') %>% as.numeric())
 
