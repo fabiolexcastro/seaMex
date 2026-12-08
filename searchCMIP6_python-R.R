@@ -55,5 +55,10 @@ srch.cmip <- function(vari, expr = c('historical', 'ssp370')){
 srch <- map_dfr(vars, srch.cmip, expr = expr)
 stopifnot('Ninguna búsqueda devolvió resultados: revisa la conexión o los nombres' = nrow(srch) > 0)
 
-
+## Por modelo y variable
+srch %>%
+  distinct(source_id, variable_id, member_id, grid_label, experiment_id) %>%
+  group_by(source_id, variable_id, member_id, grid_label) %>%
+  filter(all(expr %in% experiment_id)) %>%
+  ungroup()
 
