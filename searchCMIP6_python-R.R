@@ -19,3 +19,17 @@ esgf$conf$set(indices = reticulate::dict('discovery.east.esgf.io' = F, 'discover
 # Parameters --------------------------------------------------------------
 vars <- c('tos', 'sos', 'phos', 'o2os', 'chlos')
 expr <- c('historical', 'ssp370')
+
+# Función para búsqueda de datos ------------------------------------------
+
+## Prueba
+vari <- 'chlos' 
+expr <- c('historical', 'ssp370')
+
+#srch.cmip <- function(vari, expr = c('historical', 'ssp370')){
+  
+  
+  
+#}
+
+
