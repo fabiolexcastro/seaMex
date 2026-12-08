@@ -73,4 +73,8 @@ avlb <- srch %>%
 avlb %>%
   mutate(vlue = as.character(glue('{member_id} ({grid_label})'))) %>%
   dplyr::select(source_id, variable_id, vlue) %>%
-  pivot_wider(names_from = variable_id, values_from = vlue) 
+  pivot_wider(names_from = variable_id, values_from = vlue) %>%
+  dplyr::select(source_id, any_of(vars)) %>%
+  mutate(nvar = rowSums(!is.na(across(any_of(vars))))) %>%
+  arrange(desc(nvar), source_id)
+
