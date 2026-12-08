@@ -5,6 +5,7 @@ packageVersion('reticulate')   # >= 1.41
 
 library(reticulate)
 library(tidyverse)
+library(glue)
 
 # "C:/scripts/.venv_copernicus/Scripts/python.exe"
 
