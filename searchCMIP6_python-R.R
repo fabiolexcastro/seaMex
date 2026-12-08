@@ -80,7 +80,7 @@ tble <- avlb %>%
 
 print(tble, n = Inf, width = Inf)
 
-
 ## To write the table
+library(fs)
 dir_create('./tbl')
 write_csv(tble, './tbl/cmip6_omon_ssp370_availability.csv')
