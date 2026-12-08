@@ -63,5 +63,7 @@ srch %>%
   ungroup() %>%
   distinct(source_id, variable_id, member_id, grid_label) %>%
   mutate(rnum = str_extract(member_id, '(?<=^r)\\d+') %>% as.numeric(),
-         fnum = str_extract(member_id, '(?<=f)\\d+$') %>% as.numeric())
+         fnum = str_extract(member_id, '(?<=f)\\d+$') %>% as.numeric()) %>%
+  arrange(source_id, variable_id, rnum, fnum, desc(grid_label == 'gr')) %>%
+  group_by(source_id, variable_id) 
 
