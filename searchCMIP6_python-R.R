@@ -26,7 +26,8 @@ expr <- c('historical', 'ssp370')
 vari <- 'chlos' 
 expr <- c('historical', 'ssp370')
 
-#srch.cmip <- function(vari, expr = c('historical', 'ssp370')){
+
+srch.cmip <- function(vari, expr = c('historical', 'ssp370')){
   
   ## To start
   cat('To search: ', vari, '\n')
@@ -43,6 +44,10 @@ expr <- c('historical', 'ssp370')
     tibble()
   })
   
-#}
+  ## Finish
+  cat('Datasets found: ', nrow(rsl), '\n')
+  return(rsl)
+  
+}
 
 
