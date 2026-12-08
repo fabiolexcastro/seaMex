@@ -27,7 +27,6 @@ expr <- c('historical', 'ssp370')
 vari <- 'chlos' 
 expr <- c('historical', 'ssp370')
 
-
 srch.cmip <- function(vari, expr = c('historical', 'ssp370')){
   
   ## To start
@@ -69,3 +68,7 @@ avlb <- srch %>%
   slice(1) %>%
   ungroup()
 
+## Tabla modelo por variable
+avlb %>%
+  mutate(vlue = as.character(glue('{member_id} ({grid_label})'))) %>%
+  dplyr::select(source_id, variable_id, vlue)
