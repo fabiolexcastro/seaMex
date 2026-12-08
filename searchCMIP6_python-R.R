@@ -50,4 +50,9 @@ srch.cmip <- function(vari, expr = c('historical', 'ssp370')){
   
 }
 
+# Aplicar la función ------------------------------------------------------
+srch <- map_dfr(vars, srch.cmip, expr = expr)
+stopifnot('Ninguna búsqueda devolvió resultados: revisa la conexión o los nombres' = nrow(srch) > 0)
+
+
 
