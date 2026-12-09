@@ -52,3 +52,9 @@ def calc_delta(hist, ssp, var, refp=(2000, 2020), wins=((2041, 2060), (2081, 210
         raise ValueError(f'{var}: no grilla celda dentro del área')
     ydm, xdm = lat.dims
     sel = {ydm: slice(idx[:, 0].min(), idx[:, 0].max() + 1), xdm: slice(idx[:, 1].min(), idx[:, 1].max() + 1)}
+
+    sub = da.isel(sel).transpose('time', ydm, xdm).load()
+    lts = lat.isel(sel).values
+    lns = lon.isel(sel).values
+    
+    
