@@ -29,3 +29,8 @@ def calc_delta(hist, ssp, var, refp=(2000, 2020), wins=((2041, 2060), (2081, 210
 
     refp = [int(v) for v in refp]
     wins = [[int(v) for v in w] for w in wins]
+    
+    # Historical up to 2014 + ssp370 from 2015: the reference 2000-2020 needs both
+    da = xr.concat([hist[var].sel(time=slice(str(refp[0]), '2014')),
+                    ssp[var].sel(time=slice('2015', None))],
+                   dim='time', coords='minimal', compat='override', join='override').squeeze(drop=True)
