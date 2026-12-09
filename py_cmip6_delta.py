@@ -34,3 +34,12 @@ def calc_delta(hist, ssp, var, refp=(2000, 2020), wins=((2041, 2060), (2081, 210
     da = xr.concat([hist[var].sel(time=slice(str(refp[0]), '2014')),
                     ssp[var].sel(time=slice('2015', None))],
                    dim='time', coords='minimal', compat='override', join='override').squeeze(drop=True)
+
+    # Latitude / longitude 
+    lat = _coord(hist, LAT_NAMES)
+    lon = _coord(hist, LON_NAMES)
+    if lat.ndim == 1:
+        lat, lon = xr.broadcast(lat, lon)
+        lat = lat.transpose(*[d for d in da.dims if d in lat.dims])
+        lon = lon.transpose(*lat.dims)
+    lon = ((lon + 180) % 360) - 180
