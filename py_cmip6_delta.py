@@ -23,4 +23,9 @@ def _coord(ds, names):
     raise KeyError(f'No coordinate among {names}; available: {list(ds.coords)} {list(ds.data_vars)}')
 
 
+def calc_delta(hist, ssp, var, refp=(2000, 2020), wins=((2041, 2060), (2081, 2100)),
+               bbox=(-125, -80, 5, 38), mode='add'):
+    """Mensual (1-12) and anual (0) delta for cada ventana, on the native grid, dentro del área."""
 
+    refp = [int(v) for v in refp]
+    wins = [[int(v) for v in w] for w in wins]
