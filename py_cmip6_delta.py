@@ -64,3 +64,7 @@ def calc_delta(hist, ssp, var, refp=(2000, 2020), wins=((2041, 2060), (2081, 210
     
     yrs = sub['time'].dt.year.values
     mns = sub['time'].dt.month.values
+    
+    def clim(y0, y1):
+        sl = (yrs >= y0) & (yrs <= y1)
+        cnt = np.bincount(mns[sl], minlength=13)[1:]
