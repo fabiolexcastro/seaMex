@@ -8,5 +8,6 @@ rm(list = ls())
 options(scipen = 999, warn = -1)
 
 # Python ------------------------------------------------------------------
-reticulate::py_require('intake-esgf')
-esgf <- reticulate::import('intake_esgf')
+
+Sys.setenv(RETICULATE_PYTHON = 'managed', UV_PYTHON_PREFERENCE = 'only-managed')   
+
