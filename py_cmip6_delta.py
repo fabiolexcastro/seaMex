@@ -57,4 +57,7 @@ def calc_delta(hist, ssp, var, refp=(2000, 2020), wins=((2041, 2060), (2081, 210
     lts = lat.isel(sel).values
     lns = lon.isel(sel).values
     
-    
+     # Units
+    unt = str(da.attrs.get('units', ''))
+    fct = FACTOR.get(var, {}).get(unt, 1.0)
+    vls = sub.values.astype('float64') * fct
