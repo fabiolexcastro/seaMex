@@ -70,5 +70,5 @@ def calc_delta(hist, ssp, var, refp=(2000, 2020), wins=((2041, 2060), (2081, 210
         cnt = np.bincount(mns[sl], minlength=13)[1:]
         if not np.all(cnt == (y1 - y0 + 1)):
             raise ValueError(f'{var}: incomplete period {y0}-{y1} (years per calendar month: {cnt.tolist()})')
-
+            mon = np.stack([vls[sl & (mns == m)].mean(axis=0) for m in range(1, 13)])
 
