@@ -10,4 +10,5 @@ options(scipen = 999, warn = -1)
 # Python ------------------------------------------------------------------
 
 Sys.setenv(RETICULATE_PYTHON = 'managed', UV_PYTHON_PREFERENCE = 'only-managed')   
-
+reticulate::py_require('intake-esgf')
+esgf <- reticulate::import('intake_esgf')
