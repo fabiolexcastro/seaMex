@@ -7,3 +7,9 @@ import xarray as xr
 
 LAT_NAMES = ['latitude', 'lat', 'nav_lat']
 LON_NAMES = ['longitude', 'lon', 'nav_lon']
+
+## Units
+FACTOR = {'o2os': {'mol m-3': 1e3},            
+          'chlos': {'kg m-3': 1e6}}            
+          
+          
