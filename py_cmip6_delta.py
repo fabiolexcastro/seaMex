@@ -43,3 +43,7 @@ def calc_delta(hist, ssp, var, refp=(2000, 2020), wins=((2041, 2060), (2081, 210
         lat = lat.transpose(*[d for d in da.dims if d in lat.dims])
         lon = lon.transpose(*lat.dims)
     lon = ((lon + 180) % 360) - 180
+    
+    # Subset to the bbox with index ranges (works for curvilinear grids)
+    msk = (lon >= bbox[0]) & (lon <= bbox[1]) & (lat >= bbox[2]) & (lat <= bbox[3])
+    idx = np.argwhere(msk.values)
