@@ -73,3 +73,5 @@ def calc_delta(hist, ssp, var, refp=(2000, 2020), wins=((2041, 2060), (2081, 210
             mon = np.stack([vls[sl & (mns == m)].mean(axis=0) for m in range(1, 13)])
             ann = vls[sl].mean(axis=0)
             return np.concatenate([mon, ann[None]], axis=0) 
+          
+    ref = clim(*refp)
