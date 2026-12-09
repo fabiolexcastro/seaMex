@@ -47,3 +47,6 @@ def calc_delta(hist, ssp, var, refp=(2000, 2020), wins=((2041, 2060), (2081, 210
     # Subset to the bbox with index ranges (works for curvilinear grids)
     msk = (lon >= bbox[0]) & (lon <= bbox[1]) & (lat >= bbox[2]) & (lat <= bbox[3])
     idx = np.argwhere(msk.values)
+    
+    if idx.size == 0:
+        raise ValueError(f'{var}: no grilal celda dentro del área')
