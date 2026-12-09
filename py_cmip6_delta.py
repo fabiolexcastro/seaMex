@@ -68,3 +68,7 @@ def calc_delta(hist, ssp, var, refp=(2000, 2020), wins=((2041, 2060), (2081, 210
     def clim(y0, y1):
         sl = (yrs >= y0) & (yrs <= y1)
         cnt = np.bincount(mns[sl], minlength=13)[1:]
+        if not np.all(cnt == (y1 - y0 + 1)):
+            raise ValueError(f'{var}: incomplete period {y0}-{y1} (years per calendar month: {cnt.tolist()})')
+
+
