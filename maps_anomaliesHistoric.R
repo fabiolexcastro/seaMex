@@ -69,3 +69,12 @@ get.ym <- function(rst){
   return(dtes)
   
 }
+
+file <- fles$fles[1]
+
+calc.avrg.mnth <- function(file){
+  
+  
+
+  
+}
