@@ -74,7 +74,11 @@ file <- fles$fles[1]
 
 calc.avrg.mnth <- function(file){
   
-  
+  ##
+  cat('To start: ', basename(file), '\n')
+  rst <- rast(file)
+  stopifnot('El raster debe estar en lon/lat' = is.lonlat(rst))
+  plot(rst[[1]])
 
   
 }
