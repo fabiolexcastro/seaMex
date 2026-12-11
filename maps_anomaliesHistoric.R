@@ -44,3 +44,28 @@ fles <- tibble(fles = fles) |>
 
 stopifnot('No hay anomalías mensuales con ese período de referencia en root' = nrow(fles) > 0)
 print(select(fles, name, vari, rela))
+
+
+# Obtener año y nombre de cada raster -------------------------------------
+get.ym <- function(rst){
+  
+  ##
+  nms  <- names(rst)
+  year <- str_extract(nms, '(19|20)\\d{2}') |> as.numeric()
+  mnth <- str_match(nms, '(19|20)\\d{2}_(\\d{2})(?!\\d)')[, 3] |> as.numeric()
+  
+  ## Desde el tiempo
+  if((anyNA(year) | anyNA(mnth)) & has.time(rst)){
+    tinf <- time(rst)
+    year <- as.numeric(format(tinf, '%Y'))
+    mnth <- as.numeric(format(tinf, '%m'))
+  }
+  
+  dtes <- tibble(year = year, mnth = mnth)
+  stopifnot(
+    'El raster debe ser mensual (año y mes en cada capa)' = !anyNA(dtes$year) & !anyNA(dtes$mnth),
+    'Fechas repetidas (año-mes) en las capas' = anyDuplicated(dtes) == 0
+  )
+  return(dtes)
+  
+}
