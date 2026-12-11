@@ -31,6 +31,8 @@ fles <- dir_ls(root, regexp = '\\.tif$') |> as.character()
 fles
 
 # Function promedio  ------------------------------------------------------
+file <- fles[1]
+
 calc.avrg.mnth <- function(file){
   
   cat('To start: ', basename(file), '\n')
