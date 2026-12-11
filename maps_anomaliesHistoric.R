@@ -30,13 +30,11 @@ land <- ne_countries(scale = 'medium', returnclass = 'sf') |> st_geometry()
 fles <- dir_ls(root, regexp = '\\.tif$') |> as.character()
 fles
 
+# Function promedio  ------------------------------------------------------
+calc.avrg.mnth <- function(file){
+  
+  cat('To start: ', basename(file), '\n')
+  
+}
 
-fles <- tibble(fles = fles) |>
-  mutate(
-    name = basename(fles) |> path_ext_remove(),
-    vari = str_extract(name, '^[^_]+'),
-    tstp = str_extract(name, '(month|year)(?=_ref)'),
-    rela = str_detect(name, '_anompct_')
-  ) |>
-  filter(str_detect(name, glue('_ref{min(refp)}-{max(refp)}$')))
 
