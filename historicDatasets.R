@@ -12,6 +12,11 @@ cm <- reticulate::import('copernicusmarine')
 stopifnot('Faltan las credenciales de Copernicus Marine en ~/.Renviron (ver comentario arriba)' =
             Sys.getenv('COPERNICUSMARINE_SERVICE_USERNAME') != '' & Sys.getenv('COPERNICUSMARINE_SERVICE_PASSWORD') != '')
 
+fle <- path.expand('~/.Renviron')
+fle                
+file.exists(fle)   
+file.edit(fle)     
+
 # Parameters --------------------------------------------------------------
 xmin <- -117                      ## Longitude
 xmax <- -103                      ## before: -105.35
