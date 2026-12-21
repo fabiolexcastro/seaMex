@@ -105,6 +105,8 @@ make.map <- function(rst, year, vari, rela = FALSE, lims = NULL, dout = './png/a
   if(ppal$revs) colr <- rev(colr)
   unts <- if(rela) '%' else ppal$unts
   
+  ## Colour limits
+  if(is.null(lims)) lims <- get.lims(rst)
   
 }
 
