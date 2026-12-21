@@ -148,5 +148,16 @@ make.map <- function(avrg, vari, rela = FALSE){
   
 }
 
+# To calculate the mean anomaly of each month over prdo -------------------
+##
+file <- fles$fles[5]
+vari <- 'thetao'
+rela <- FALSE
 
+calc.avrg.mnth <- function(file, vari, rela = FALSE){
+  
+
+  
+  
+}
 
