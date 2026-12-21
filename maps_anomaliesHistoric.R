@@ -83,13 +83,6 @@ file <- fles$fles[1]
 
 
 # Make maps ---------------------------------------------------------------
-rst <- rast(fles$fles[1])
-year <- 2006
-vari <- 'chl'
-lims <- NULL
-rela <- FALSE
-dout<- './png/anom'
-
 make.map <- function(avrg, vari, rela = FALSE){
   
   ##
