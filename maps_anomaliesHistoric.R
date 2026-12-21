@@ -177,7 +177,7 @@ calc.avrg.mnth <- function(file, vari, rela = FALSE){
     return(avg)
   }) |> rast()
 
-  
+  chck <- rst[[which(dtes$year %in% refp & dtes$mnth == 1)]] |> mean(na.rm = TRUE) |> global('mean', na.rm = TRUE) |> pull(mean)
     
 }
 
