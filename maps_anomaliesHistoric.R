@@ -109,6 +109,7 @@ make.map <- function(rst, year, vari, rela = FALSE, lims = NULL, dout = './png/a
   if(is.null(lims)) lims <- get.lims(rst)
   lyrs <- which(dtes$year == year)
   lyer <- rst[[lyrs]]
+  names(lyer) <- glue('m{sprintf("%02d", dtes$mnth[lyrs])}')
   
   
   
