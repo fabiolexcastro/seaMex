@@ -123,6 +123,8 @@ make.map <- function(rst, year, vari, rela = FALSE, lims = NULL, dout = './png/a
   capt
   if(length(miss) > 0) capt <- glue('{capt} · sin datos: {paste(mlbl[miss], collapse = ", ")}')
   
+  ## Land cropped to the raster extent
+  
 }
 
 
