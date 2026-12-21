@@ -101,6 +101,9 @@ make.map <- function(rst, year, vari, rela = FALSE, lims = NULL, dout = './png/a
   ppal <- filter(pals, vari == .env$vari)
   ppal
   if(nrow(ppal) == 0) ppal <- tibble(vari = vari, labl = vari, pall = 'RdBu', revs = TRUE, unts = '')
+  colr <- brewer.pal(11, ppal$pall)
+  if(ppal$revs) colr <- rev(colr)
+  
   
 }
 
