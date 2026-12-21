@@ -70,6 +70,16 @@ get.ym <- function(rst){
   
 }
 
+# To get the colour limits ------------------------------------------------
+get.lims <- function(rst, qntl = 0.98){
+  
+  ## Symmetric around 0 and from all the layers, so every month and year share the scale
+  vals <- values(rst, mat = FALSE)
+  lims <- quantile(abs(vals), qntl, na.rm = TRUE) |> unname() |> signif(2)
+  return(c(-lims, lims))
+  
+}
+
 file <- fles$fles[1]
 
 calc.avrg.mnth <- function(file){
@@ -80,5 +90,8 @@ calc.avrg.mnth <- function(file){
   stopifnot('El raster debe estar en lon/lat' = is.lonlat(rst))
   plot(rst[[1]])
 
+  lims <- get.lims(rst, qntl = qntl)
+  yrss <- get.ym(rst) |> pull(year) |> unique()
+  cat('Years: ', min(yrss), '-', max(yrss), ' (', length(yrss), ' PNG) | limits: ±', lims[2], '\n', sep = '')
   
 }
