@@ -169,6 +169,15 @@ calc.avrg.mnth <- function(file, vari, rela = FALSE){
   nmes <- table(factor(dtes$mnth[lyrs], levels = 1:12))
   stopifnot('Faltan meses en algún año de prdo' = all(nmes == length(prdo)))
   
+  ## Promedio de todos los meses
+  avrg <- map(1:12, function(m){
+    print(m)
+    lyr <- lyrs[dtes$mnth[lyrs] == m]
+    avg <- mean(rst[[lyr]], na.rm = TRUE)
+    return(avg)
+  }) |> rast()
+
   
+    
 }
 
