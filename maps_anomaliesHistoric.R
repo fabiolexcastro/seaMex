@@ -100,7 +100,7 @@ make.map <- function(rst, year, vari, rela = FALSE, lims = NULL, dout = './png/a
   ## Palette, units and label of the variable
   ppal <- filter(pals, vari == .env$vari)
   ppal
-  
+  if(nrow(ppal) == 0) ppal <- tibble(vari = vari, labl = vari, pall = 'RdBu', revs = TRUE, unts = '')
   
 }
 
