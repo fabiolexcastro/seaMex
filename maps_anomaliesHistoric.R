@@ -111,7 +111,11 @@ make.map <- function(rst, year, vari, rela = FALSE, lims = NULL, dout = './png/a
   lyer <- rst[[lyrs]]
   names(lyer) <- glue('m{sprintf("%02d", dtes$mnth[lyrs])}')
   
-  
+  ## Tibble
+  tble <- as.data.frame(lyer, xy = TRUE, na.rm = NA) |>
+    pivot_longer(-c(x, y), names_to = 'mnth', values_to = 'valu') |>
+    drop_na(valu) |>
+    mutate(mnth = factor(mlbl[as.numeric(str_extract(mnth, '\\d{2}'))], levels = mlbl))
   
 }
 
