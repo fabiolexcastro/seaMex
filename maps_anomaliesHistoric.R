@@ -90,48 +90,43 @@ lims <- NULL
 rela <- FALSE
 dout<- './png/anom'
 
-make.map <- function(rst, year, vari, rela = FALSE, lims = NULL, dout = './png/anom'){
+make.map <- function(avrg, vari, rela = FALSE){
   
-  ## To start
-  dtes <- get.ym(rst)
-  stopifnot('El año no está en el raster' = year %in% dtes$year)
-  cat('Mapping: ', vari, ' ', year, '\n', sep = '')
-
+  ##
+  # avrg <- avgs[[1]]
+  # vari <- 'thetao'
+  # rela <- FALSE
+  
   ## Palette, units and label of the variable
+  cat('Mapping: ', vari, '\n', sep = '')
   ppal <- filter(pals, vari == .env$vari)
-  ppal
   if(nrow(ppal) == 0) ppal <- tibble(vari = vari, labl = vari, pall = 'RdBu', revs = TRUE, unts = '')
   colr <- brewer.pal(11, ppal$pall)
   if(ppal$revs) colr <- rev(colr)
   unts <- if(rela) '%' else ppal$unts
   
-  ## Colour limits
-  if(is.null(lims)) lims <- get.lims(rst)
-  lyrs <- which(dtes$year == year)
-  lyer <- rst[[lyrs]]
-  names(lyer) <- glue('m{sprintf("%02d", dtes$mnth[lyrs])}')
+  ## Colour limits: symmetric around 0 and common to the 12 months
+  lims <- quantile(abs(values(avrg, mat = FALSE)), qntl, na.rm = TRUE) |> unname() |> signif(2)
+  lims <- c(-lims, lims)
   
-  ## Tibble
-  tble <- as.data.frame(lyer, xy = TRUE, na.rm = NA) |>
+  ## Raster to table (only sea cells)
+  names(avrg) <- mlbl
+  tble <- as.data.frame(avrg, xy = TRUE, na.rm = NA) |>
     pivot_longer(-c(x, y), names_to = 'mnth', values_to = 'valu') |>
     drop_na(valu) |>
-    mutate(mnth = factor(mlbl[as.numeric(str_extract(mnth, '\\d{2}'))], levels = mlbl))
-  
-  ## Missing months 
-  miss <- setdiff(1:12, dtes$mnth[lyrs])
-  capt <- glue('Referencia {min(refp)}–{max(refp)} · escala común a todos los meses y años, saturada en ±{lims[2]} {unts}')
-  capt
-  if(length(miss) > 0) capt <- glue('{capt} · sin datos: {paste(mlbl[miss], collapse = ", ")}')
+    mutate(mnth = factor(mnth, levels = mlbl))
   
   ## Land cropped to the raster extent
-  extn <- ext(rst) |> as.vector()
+  extn <- ext(avrg) |> as.vector()
   bbox <- st_bbox(c(xmin = extn[[1]], ymin = extn[[3]], xmax = extn[[2]], ymax = extn[[4]]), crs = st_crs(land))
   lndc <- st_crop(land, bbox) |> suppressMessages()
   
-  ## Scale bar and north arrow only in the last panel#
+  ## Scale bar and north arrow only in the last panel
   last <- tibble(mnth = factor('Diciembre', levels = mlbl))
+  sbtl <- glue('Promedio {min(prdo)}–{max(prdo)} de cada mes ({length(prdo)} años) · referencia {min(refp)}–{max(refp)}')
+  capt <- glue('Escala común a los 12 meses, saturada en ±{lims[2]} {unts}')
   
-  ## Map: 12 panels, 4 filas y 3 columnas
+  ## Map: 12 panels, 4 rows x 3 columns
   gmap <- ggplot() +
     geom_raster(data = tble, aes(x = x, y = y, fill = valu)) +
     geom_sf(data = lndc, fill = 'grey88', col = 'grey45', linewidth = 0.15) +
@@ -140,7 +135,7 @@ make.map <- function(rst, year, vari, rela = FALSE, lims = NULL, dout = './png/a
     coord_sf(xlim = extn[1:2], ylim = extn[3:4], expand = FALSE) +
     annotation_scale(data = last, location = 'bl', width_hint = 0.3, text_cex = 0.5) +
     annotation_north_arrow(data = last, location = 'tr', which_north = 'true', height = unit(0.6, 'cm'), width = unit(0.6, 'cm'), style = north_arrow_fancy_orienteering) +
-    labs(title = glue('Anomalía mensual de {ppal$labl}, {year}'), caption = capt, x = NULL, y = NULL) +
+    labs(title = glue('Anomalía media mensual de {ppal$labl}'), subtitle = sbtl, caption = capt, x = NULL, y = NULL) +
     theme_bw(base_size = 14) +
     theme(
       panel.grid = element_blank(),
@@ -148,28 +143,16 @@ make.map <- function(rst, year, vari, rela = FALSE, lims = NULL, dout = './png/a
       strip.background = element_blank(),
       strip.text = element_text(face = 'bold'),
       legend.key.height = unit(2, 'cm'),
-      plot.caption = element_text(hjust = 0, colour = 'grey30')
+      plot.subtitle = element_text(colour = 'grey30', size = 11),
+      plot.caption = element_text(hjust = 0, colour = 'grey30', size = 9)
     )
   
-  
-  
-  
-  
-}
-
-
-
-# Calc average month ------------------------------------------------------
-calc.avrg.mnth <- function(file){
-  
-  ##
-  cat('To start: ', basename(file), '\n')
-  rst <- rast(file)
-  stopifnot('El raster debe estar en lon/lat' = is.lonlat(rst))
-  plot(rst[[1]])
-
-  lims <- get.lims(rst, qntl = qntl)
-  yrss <- get.ym(rst) |> pull(year) |> unique()
-  cat('Years: ', min(yrss), '-', max(yrss), ' (', length(yrss), ' PNG) | limits: ±', lims[2], '\n', sep = '')
+  ## To write the map
+  sufx <- if(rela) 'anompct' else 'anom'
+  dir_create(dout)
+  ggsave(glue('{dout}/{vari}_{sufx}_mean{min(prdo)}-{max(prdo)}_ref{min(refp)}-{max(refp)}.png'), gmap, width = 8.5, height = 10, dpi = 300)
+  return(gmap)
   
 }
+
+
