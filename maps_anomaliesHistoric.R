@@ -126,6 +126,7 @@ make.map <- function(rst, year, vari, rela = FALSE, lims = NULL, dout = './png/a
   ## Land cropped to the raster extent
   extn <- ext(rst) |> as.vector()
   bbox <- st_bbox(c(xmin = extn[[1]], ymin = extn[[3]], xmax = extn[[2]], ymax = extn[[4]]), crs = st_crs(land))
+  lndc <- st_crop(land, bbox) |> suppressMessages()
   
   
   
