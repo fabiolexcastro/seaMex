@@ -108,6 +108,9 @@ make.map <- function(rst, year, vari, rela = FALSE, lims = NULL, dout = './png/a
   ## Colour limits
   if(is.null(lims)) lims <- get.lims(rst)
   
+  
+  
+  
 }
 
 
