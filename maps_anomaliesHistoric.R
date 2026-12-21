@@ -84,7 +84,13 @@ file <- fles$fles[1]
 
 
 # Make maps ---------------------------------------------------------------
+make.map <- function(rst, year, vari, rela = FALSE, lims = NULL, dout = './png/anom'){
+  
+  
+  
 
+  
+}
 
 
 
