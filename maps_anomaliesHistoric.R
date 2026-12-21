@@ -92,9 +92,15 @@ dout<- './png/anom'
 
 make.map <- function(rst, year, vari, rela = FALSE, lims = NULL, dout = './png/anom'){
   
-  
-  
+  ## To start
+  dtes <- get.ym(rst)
+  stopifnot('El año no está en el raster' = year %in% dtes$year)
+  cat('Mapping: ', vari, ' ', year, '\n', sep = '')
 
+  ## Palette, units and label of the variable
+  ppal <- filter(pals, vari == .env$vari)
+  ppal
+  
   
 }
 
