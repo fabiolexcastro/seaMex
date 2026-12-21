@@ -117,6 +117,9 @@ make.map <- function(rst, year, vari, rela = FALSE, lims = NULL, dout = './png/a
     drop_na(valu) |>
     mutate(mnth = factor(mlbl[as.numeric(str_extract(mnth, '\\d{2}'))], levels = mlbl))
   
+  ## Missing months 
+  miss <- setdiff(1:12, dtes$mnth[lyrs])
+  
 }
 
 
