@@ -82,6 +82,13 @@ get.lims <- function(rst, qntl = 0.98){
 
 file <- fles$fles[1]
 
+
+# Make maps ---------------------------------------------------------------
+
+
+
+
+# Calc average month ------------------------------------------------------
 calc.avrg.mnth <- function(file){
   
   ##
