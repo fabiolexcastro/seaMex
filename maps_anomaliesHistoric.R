@@ -132,7 +132,7 @@ make.map <- function(rst, year, vari, rela = FALSE, lims = NULL, dout = './png/a
   last <- tibble(mnth = factor('Diciembre', levels = mlbl))
   
   ## Map: 12 panels, 4 filas y 3 columnas
-  ggplot() +
+  gmap <- ggplot() +
     geom_raster(data = tble, aes(x = x, y = y, fill = valu)) +
     geom_sf(data = lndc, fill = 'grey88', col = 'grey45', linewidth = 0.15) +
     scale_fill_gradientn(colours = colr, limits = lims, oob = scales::squish, name = unts) +
@@ -141,8 +141,15 @@ make.map <- function(rst, year, vari, rela = FALSE, lims = NULL, dout = './png/a
     annotation_scale(data = last, location = 'bl', width_hint = 0.3, text_cex = 0.5) +
     annotation_north_arrow(data = last, location = 'tr', which_north = 'true', height = unit(0.6, 'cm'), width = unit(0.6, 'cm'), style = north_arrow_fancy_orienteering) +
     labs(title = glue('Anomalía mensual de {ppal$labl}, {year}'), caption = capt, x = NULL, y = NULL) +
-    theme_bw(base_size = 14)
-  
+    theme_bw(base_size = 14) +
+    theme(
+      panel.grid = element_blank(),
+      axis.text = element_text(size = 6),
+      strip.background = element_blank(),
+      strip.text = element_text(face = 'bold'),
+      legend.key.height = unit(2, 'cm'),
+      plot.caption = element_text(hjust = 0, colour = 'grey30')
+    )
   
   
   
