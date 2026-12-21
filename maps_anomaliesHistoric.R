@@ -119,6 +119,8 @@ make.map <- function(rst, year, vari, rela = FALSE, lims = NULL, dout = './png/a
   
   ## Missing months 
   miss <- setdiff(1:12, dtes$mnth[lyrs])
+  capt <- glue('Referencia {min(refp)}–{max(refp)} · escala común a todos los meses y años, saturada en ±{lims[2]} {unts}')
+  capt
   
 }
 
