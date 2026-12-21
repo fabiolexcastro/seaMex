@@ -7,12 +7,12 @@ rm(list = ls())
 sf_use_s2(FALSE)
 
 # Data --------------------------------------------------------------------
-path <- './tif/anom_005'
-root <- path
-dout <- './png/anom_005'          ## Maps
-dann <- './tif/anom_005_annual'   ## Annual means (one layer per year)
-refp <- 2006:2025  ## The same reference period used in calc.anom
-qntl <- 0.98        ## Colour limits: quantile of |annual anomaly| over all the years; beyond it the colour saturates
+root <- './tif/anom_005'
+dout <- './png/anom_005_monthly'   
+dtif <- './tif/anom_005_monthly'
+refp <- 2006:2025  
+prdo <- 2016:2025  
+qntl <- 0.98       
 mlbl <- c('Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre')
 
 # Palettes ----------------------------------------------------------------
@@ -147,5 +147,6 @@ make.map <- function(avrg, vari, rela = FALSE){
   return(gmap)
   
 }
+
 
 
