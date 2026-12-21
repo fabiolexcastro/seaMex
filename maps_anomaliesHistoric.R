@@ -134,7 +134,8 @@ make.map <- function(rst, year, vari, rela = FALSE, lims = NULL, dout = './png/a
   ## Map: 12 panels, 4 filas y 3 columnas
   ggplot() +
     geom_raster(data = tble, aes(x = x, y = y, fill = valu)) +
-    geom_sf(data = lndc, fill = 'grey88', col = 'grey45', linewidth = 0.15) 
+    geom_sf(data = lndc, fill = 'grey88', col = 'grey45', linewidth = 0.15) +
+    scale_fill_gradientn(colours = colr, limits = lims, oob = scales::squish, name = unts) 
   
   
   
