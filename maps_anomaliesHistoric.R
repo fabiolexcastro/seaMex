@@ -156,7 +156,11 @@ rela <- FALSE
 
 calc.avrg.mnth <- function(file, vari, rela = FALSE){
   
-
+  ## To start
+  cat('To start: ', basename(file), '\n')
+  rst <- rast(file)
+  stopifnot('El raster debe estar en lon/lat' = is.lonlat(rst))
+  dtes <- get.ym(rst)
   
   
 }
