@@ -162,6 +162,13 @@ calc.avrg.mnth <- function(file, vari, rela = FALSE){
   stopifnot('El raster debe estar en lon/lat' = is.lonlat(rst))
   dtes <- get.ym(rst)
   
+  ## Every month of every year 
+  miss <- setdiff(prdo, dtes$year)
+  if(length(miss) > 0) stop(glue('Años de prdo que no están en el raster: {paste(miss, collapse = ", ")}'))
+  lyrs <- which(dtes$year %in% prdo)
+  nmes <- table(factor(dtes$mnth[lyrs], levels = 1:12))
+  stopifnot('Faltan meses en algún año de prdo' = all(nmes == length(prdo)))
+  
   
 }
 
