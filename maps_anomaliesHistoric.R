@@ -139,8 +139,9 @@ make.map <- function(rst, year, vari, rela = FALSE, lims = NULL, dout = './png/a
     facet_wrap(~ mnth, nrow = 4, ncol = 3, drop = FALSE) +
     coord_sf(xlim = extn[1:2], ylim = extn[3:4], expand = FALSE) +
     annotation_scale(data = last, location = 'bl', width_hint = 0.3, text_cex = 0.5) +
-    annotation_north_arrow(data = last, location = 'tr', which_north = 'true', height = unit(0.6, 'cm'), width = unit(0.6, 'cm'), style = north_arrow_fancy_orienteering) 
-  
+    annotation_north_arrow(data = last, location = 'tr', which_north = 'true', height = unit(0.6, 'cm'), width = unit(0.6, 'cm'), style = north_arrow_fancy_orienteering) +
+    labs(title = glue('Anomalía mensual de {ppal$labl}, {year}'), caption = capt, x = NULL, y = NULL) +
+    theme_bw(base_size = 14)
   
   
   
