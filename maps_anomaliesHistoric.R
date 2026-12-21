@@ -124,6 +124,11 @@ make.map <- function(rst, year, vari, rela = FALSE, lims = NULL, dout = './png/a
   if(length(miss) > 0) capt <- glue('{capt} · sin datos: {paste(mlbl[miss], collapse = ", ")}')
   
   ## Land cropped to the raster extent
+  extn <- ext(rst) |> as.vector()
+  bbox <- st_bbox(c(xmin = extn[[1]], ymin = extn[[3]], xmax = extn[[2]], ymax = extn[[4]]), crs = st_crs(land))
+  
+  
+  
   
 }
 
