@@ -128,6 +128,12 @@ make.map <- function(rst, year, vari, rela = FALSE, lims = NULL, dout = './png/a
   bbox <- st_bbox(c(xmin = extn[[1]], ymin = extn[[3]], xmax = extn[[2]], ymax = extn[[4]]), crs = st_crs(land))
   lndc <- st_crop(land, bbox) |> suppressMessages()
   
+  ## Scale bar and north arrow only in the last panel
+  last <- tibble(mnth = factor('Diciembre', levels = mlbl))
+  
+  
+  
+  
   
   
   
