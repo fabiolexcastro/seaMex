@@ -261,3 +261,11 @@ make.map <- function(avrg, vari, rela = FALSE){
   return(gmap)
   
 }
+
+# Función para hacer el mapa del promedio de los 12 meses -----------------
+
+make.map.anul <- function(anul, vari, rela = FALSE){
+  
+  
+}
+
