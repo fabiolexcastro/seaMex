@@ -209,6 +209,10 @@ make.map <- function(avrg, vari, rela = FALSE){
   colr <- brewer.pal(11, ppal$pall)
   if(ppal$revs) colr <- rev(colr)
   unts <- if(rela) '%' else ppal$unts
+  
+  ## Colour limits: symmetric around 0 and common to the 12 months
+  lims <- quantile(abs(values(avrg, mat = FALSE)), qntl, na.rm = TRUE) |> unname() |> signif(2)
+  lims <- c(-lims, lims)
 
   
 }
