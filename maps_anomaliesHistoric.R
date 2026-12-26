@@ -186,7 +186,7 @@ calc.avrg.mnth <- function(file, vari, rela = FALSE){
   avrg <- writeRaster(avrg, glue('{dtif}/{vari}_{sufx}_mean{min(prdo)}-{max(prdo)}_ref{min(refp)}-{max(refp)}_005.tif'), overwrite = TRUE)
   
   ## Mean + Mean
-  avrg.avrg <- mean(avrg.avrg)
+  avrg.avrg <- mean(avrg)
   
   
   
