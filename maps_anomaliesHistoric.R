@@ -257,7 +257,7 @@ make.map <- function(avrg, vari, rela = FALSE){
   ## To write the map
   sufx <- if(rela) 'anompct' else 'anom'
   dir_create(dout)
-  
-  
+  ggsave(glue('{dout}/{vari}_{sufx}_mean{min(prdo)}-{max(prdo)}_ref{min(refp)}-{max(refp)}.png'), gmap, width = 8.5, height = 10, dpi = 300)
+  return(gmap)
   
 }
