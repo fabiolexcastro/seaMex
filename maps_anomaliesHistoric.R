@@ -183,6 +183,11 @@ calc.avrg.mnth <- function(file, vari, rela = FALSE){
   sufx <- if(rela) 'anompct' else 'anom'
   names(avrg) <- glue('{vari}_m{sprintf("%02d", 1:12)}_{sufx}')
   dir_create(dtif)
+  avrg <- writeRaster(avrg, glue('{dtif}/{vari}_{sufx}_mean{min(prdo)}-{max(prdo)}_ref{min(refp)}-{max(refp)}_005.tif'), overwrite = TRUE)
+  
+
+ 
+  
   
 }
 
