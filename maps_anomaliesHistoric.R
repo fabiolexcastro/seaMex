@@ -286,5 +286,10 @@ make.map.anul <- function(anul, vari, rela = FALSE){
   ## Raster to table (only sea cells)
   tble <- as.data.frame(anul, xy = TRUE, na.rm = TRUE) |> setNames(c('x', 'y', 'valu'))
   
+  ## Land cropped to the raster extent
+  extn <- ext(anul) |> as.vector()
+  bbox <- st_bbox(c(xmin = extn[[1]], ymin = extn[[3]], xmax = extn[[2]], ymax = extn[[4]]), crs = st_crs(land))
+  lndc <- st_crop(land, bbox) |> suppressMessages()
+  
 }
 
