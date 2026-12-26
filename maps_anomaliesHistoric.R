@@ -226,7 +226,10 @@ make.map <- function(avrg, vari, rela = FALSE){
   bbox <- st_bbox(c(xmin = extn[[1]], ymin = extn[[3]], xmax = extn[[2]], ymax = extn[[4]]), crs = st_crs(land))
   lndc <- st_crop(land, bbox) |> suppressMessages()
   
-  
+  ## Scale bar and north arrow only in the last panel
+  last <- tibble(mnth = factor('Diciembre', levels = mlbl))
+  sbtl <- glue('Promedio {min(prdo)}–{max(prdo)} de cada mes ({length(prdo)} años) · referencia {min(refp)}–{max(refp)}')
+  capt <- glue('Escala común a los 12 meses, saturada en ±{lims[2]} {unts}')
   
 
   
