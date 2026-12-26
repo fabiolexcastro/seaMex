@@ -213,6 +213,14 @@ make.map <- function(avrg, vari, rela = FALSE){
   ## Colour limits: symmetric around 0 and common to the 12 months
   lims <- quantile(abs(values(avrg, mat = FALSE)), qntl, na.rm = TRUE) |> unname() |> signif(2)
   lims <- c(-lims, lims)
+  
+  ## Raster to table (only sea cells)
+  names(avrg) <- mlbl
+  tble <- as.data.frame(avrg, xy = TRUE, na.rm = NA) |>
+    pivot_longer(-c(x, y), names_to = 'mnth', values_to = 'valu') |>
+    drop_na(valu) |>
+    mutate(mnth = factor(mnth, levels = mlbl))
+  
 
   
 }
