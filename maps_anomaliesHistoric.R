@@ -275,6 +275,9 @@ make.map.anul <- function(anul, vari, rela = FALSE){
   ppal <- filter(pals, vari == .env$vari)
   if(nrow(ppal) == 0) ppal <- tibble(vari = vari, labl = vari, pall = 'RdBu', revs = TRUE, unts = '')
   
+  colr <- brewer.pal(11, ppal$pall)
+  if(ppal$revs) colr <- rev(colr)
+  unts <- if(rela) '%' else ppal$unts
   
   
   
