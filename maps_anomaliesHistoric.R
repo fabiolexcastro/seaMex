@@ -297,9 +297,12 @@ make.map.anul <- function(anul, vari, rela = FALSE){
   ## Map: one panel
   ggplot() +
     geom_raster(data = tble, aes(x = x, y = y, fill = valu)) +
-    geom_sf(data = lndc, fill = 'grey88', col = 'grey45', linewidth = 0.2)  +
-    scale_fill_gradientn(colours = colr, limits = lims, oob = scales::squish, name = unts) 
-  
+    geom_sf(data = lndc, fill = 'grey88', col = 'grey45', linewidth = 0.2) +
+    scale_fill_gradientn(colours = colr, limits = lims, oob = scales::squish, name = unts) +
+    coord_sf(xlim = extn[1:2], ylim = extn[3:4], expand = FALSE) +
+    annotation_scale(location = 'bl', width_hint = 0.3, text_cex = 0.7) +
+    annotation_north_arrow(location = 'tr', which_north = 'true', height = unit(1, 'cm'), width = unit(1, 'cm'), style = north_arrow_fancy_orienteering) +
+    labs(title = glue('Anomalía media de {ppal$labl}'), subtitle = sbtl, caption = capt, x = NULL, y = NULL) 
 
   
     
