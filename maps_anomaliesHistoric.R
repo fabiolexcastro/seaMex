@@ -232,7 +232,7 @@ make.map <- function(avrg, vari, rela = FALSE){
   capt <- glue('Escala común a los 12 meses, saturada en ±{lims[2]} {unts}')
   
   ## Map
-  ggplot() +
+  gmap <- ggplot() +
     geom_raster(data = tble, aes(x = x, y = y, fill = valu)) +
     geom_sf(data = lndc, fill = 'grey88', col = 'grey45', linewidth = 0.15) +
     scale_fill_gradientn(colours = colr, limits = lims, oob = scales::squish, name = unts) +
@@ -240,7 +240,19 @@ make.map <- function(avrg, vari, rela = FALSE){
     coord_sf(xlim = extn[1:2], ylim = extn[3:4], expand = FALSE) +
     annotation_scale(data = last, location = 'bl', width_hint = 0.3, text_cex = 0.5) +
     annotation_north_arrow(data = last, location = 'tr', which_north = 'true', height = unit(0.6, 'cm'), width = unit(0.6, 'cm'), style = north_arrow_fancy_orienteering) +
-    labs(title = glue('Anomalía media mensual de {ppal$labl}'), subtitle = sbtl, caption = capt, x = NULL, y = NULL)
+    labs(title = glue('Anomalía media mensual de {ppal$labl}'), subtitle = sbtl, caption = capt, x = NULL, y = NULL)  +
+    theme_bw(base_size = 14) +
+    theme(
+      panel.grid = element_blank(),
+      axis.text = element_text(size = 6),
+      strip.background = element_blank(),
+      strip.text = element_text(face = 'bold'),
+      legend.key.height = unit(2, 'cm'),
+      plot.subtitle = element_text(colour = 'grey30', size = 11),
+      plot.caption = element_text(hjust = 0, colour = 'grey30', size = 9)
+    )
+  
+  gg
   
   
   
