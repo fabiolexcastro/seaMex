@@ -252,7 +252,11 @@ make.map <- function(avrg, vari, rela = FALSE){
       plot.caption = element_text(hjust = 0, colour = 'grey30', size = 9)
     )
   
-  gg
+  gmap
+  
+  ## To write the map
+  sufx <- if(rela) 'anompct' else 'anom'
+  dir_create(dout)
   
   
   
