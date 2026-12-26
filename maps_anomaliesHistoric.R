@@ -320,3 +320,10 @@ make.map.anul <- function(anul, vari, rela = FALSE){
   
 }
 
+
+# Loop --------------------------------------------------------------------
+maps <- map(seq_len(nrow(fles)), function(i){
+  
+  
+})
+
