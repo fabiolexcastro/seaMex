@@ -189,7 +189,7 @@ calc.avrg.mnth <- function(file, vari, rela = FALSE){
   avrg.avrg <- mean(avrg)
   writeRaster(avrg.avrg, glue('{dtif}/{vari}_{sufx}_mean{min(prdo)}-{max(prdo)}_ref{min(refp)}-{max(refp)}_005_mean.tif'), overwrite = TRUE)
   cat('Done!\n')
-  return(avrg.avrg)
+  return(list(mnth = avrg, anul = avrg.avrg))
   
 }
 
