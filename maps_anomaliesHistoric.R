@@ -291,5 +291,8 @@ make.map.anul <- function(anul, vari, rela = FALSE){
   bbox <- st_bbox(c(xmin = extn[[1]], ymin = extn[[3]], xmax = extn[[2]], ymax = extn[[4]]), crs = st_crs(land))
   lndc <- st_crop(land, bbox) |> suppressMessages()
   
+  sbtl <- glue('Promedio de los 12 meses, {min(prdo)}–{max(prdo)} · referencia {min(refp)}–{max(refp)}')
+  capt <- glue('Escala saturada en ±{lims[2]} {unts}')
+  
 }
 
