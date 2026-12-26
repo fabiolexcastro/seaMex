@@ -202,7 +202,10 @@ rela <- FALSE
 
 make.map <- function(avrg, vari, rela = FALSE){
   
-
+  ## Palette, units and label of the variable
+  cat('Mapping: ', vari, '\n', sep = '')
+  ppal <- filter(pals, vari == .env$vari)
+  if(nrow(ppal) == 0) ppal <- tibble(vari = vari, labl = vari, pall = 'RdBu', revs = TRUE, unts = '')
   
 
   
