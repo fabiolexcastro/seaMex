@@ -81,7 +81,6 @@ get.lims <- function(rst, qntl = 0.98){
 
 file <- fles$fles[1]
 
-
 # Make maps ---------------------------------------------------------------
 make.map <- function(avrg, vari, rela = FALSE){
   
@@ -178,6 +177,12 @@ calc.avrg.mnth <- function(file, vari, rela = FALSE){
   }) |> rast()
 
   chck <- rst[[which(dtes$year %in% refp & dtes$mnth == 1)]] |> mean(na.rm = TRUE) |> global('mean', na.rm = TRUE) |> pull(mean)
-    
+  cat('Check (mean of the Januaries over refp, should be ~0): ', round(chck, 4), '\n', sep = '')
+  
+  ## To write the raster
+  sufx <- if(rela) 'anompct' else 'anom'
+  names(avrg) <- glue('{vari}_m{sprintf("%02d", 1:12)}_{sufx}')
+  dir_create(dtif)
+  
 }
 
