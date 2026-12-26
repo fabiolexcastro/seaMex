@@ -231,6 +231,13 @@ make.map <- function(avrg, vari, rela = FALSE){
   sbtl <- glue('Promedio {min(prdo)}–{max(prdo)} de cada mes ({length(prdo)} años) · referencia {min(refp)}–{max(refp)}')
   capt <- glue('Escala común a los 12 meses, saturada en ±{lims[2]} {unts}')
   
-
+  ## Map
+  ggplot() +
+    geom_raster(data = tble, aes(x = x, y = y, fill = valu)) +
+    geom_sf(data = lndc, fill = 'grey88', col = 'grey45', linewidth = 0.15) +
+    scale_fill_gradientn(colours = colr, limits = lims, oob = scales::squish, name = unts) +
+    facet_wrap(~ mnth, nrow = 4, ncol = 3, drop = FALSE)
+  
+  
   
 }
