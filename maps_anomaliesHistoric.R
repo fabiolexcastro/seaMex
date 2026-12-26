@@ -295,6 +295,9 @@ make.map.anul <- function(anul, vari, rela = FALSE){
   capt <- glue('Escala saturada en ±{lims[2]} {unts}')
   
   ## Map: one panel
+  ggplot() +
+    geom_raster(data = tble, aes(x = x, y = y, fill = valu)) +
+    geom_sf(data = lndc, fill = 'grey88', col = 'grey45', linewidth = 0.2) 
   
   
   
