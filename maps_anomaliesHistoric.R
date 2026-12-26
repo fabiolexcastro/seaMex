@@ -221,6 +221,13 @@ make.map <- function(avrg, vari, rela = FALSE){
     drop_na(valu) |>
     mutate(mnth = factor(mnth, levels = mlbl))
   
+  ## Land cropped to the raster extent
+  extn <- ext(avrg) |> as.vector()
+  bbox <- st_bbox(c(xmin = extn[[1]], ymin = extn[[3]], xmax = extn[[2]], ymax = extn[[4]]), crs = st_crs(land))
+  lndc <- st_crop(land, bbox) |> suppressMessages()
+  
+  
+  
 
   
 }
