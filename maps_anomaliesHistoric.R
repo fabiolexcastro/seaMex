@@ -293,6 +293,9 @@ make.map.anul <- function(anul, vari, rela = FALSE){
   
   sbtl <- glue('Promedio de los 12 meses, {min(prdo)}–{max(prdo)} · referencia {min(refp)}–{max(refp)}')
   capt <- glue('Escala saturada en ±{lims[2]} {unts}')
+  last <- tibble(mnth = factor('Diciembre', levels = mlbl))
+  
+  
   
 }
 
