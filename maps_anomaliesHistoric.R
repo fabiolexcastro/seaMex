@@ -324,6 +324,11 @@ make.map.anul <- function(anul, vari, rela = FALSE){
 # Loop --------------------------------------------------------------------
 maps <- map(seq_len(nrow(fles)), function(i){
   
+  fle  <- slice(fles, i)
+  avgs <- calc.avrg.mnth(file = fle$fles, vari = fle$vari, rela = fle$rela)
+  gmnt <- make.map(avrg = avgs$mnth, vari = fle$vari, rela = fle$rela)
+  ganl <- make.map.anul(anul = avgs$anul, vari = fle$vari, rela = fle$rela)
+  return(list(mnth = gmnt, anul = ganl))
   
 })
 
