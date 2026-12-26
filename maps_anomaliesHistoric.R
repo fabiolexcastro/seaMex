@@ -270,6 +270,13 @@ rela <- FALSE
 
 make.map.anul <- function(anul, vari, rela = FALSE){
   
+  ## Palette, units and label of the variable
+  cat('Mapping (mean of the 12 months): ', vari, '\n', sep = '')
+  ppal <- filter(pals, vari == .env$vari)
+  if(nrow(ppal) == 0) ppal <- tibble(vari = vari, labl = vari, pall = 'RdBu', revs = TRUE, unts = '')
+  
+  
+  
   
 }
 
