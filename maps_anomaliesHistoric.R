@@ -191,6 +191,9 @@ calc.avrg.mnth <- function(file, vari, rela = FALSE){
   cat('Done!\n')
   return(avrg.avrg)
   
-  
 }
+
+# To make the map 12 months + average -------------------------------------
+avgs <- calc.avrg.mnth(file = fles$fles[1], vari = fles$vari[1], rela = fles$rela)
+
 
