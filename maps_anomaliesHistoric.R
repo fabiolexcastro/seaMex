@@ -279,7 +279,9 @@ make.map.anul <- function(anul, vari, rela = FALSE){
   if(ppal$revs) colr <- rev(colr)
   unts <- if(rela) '%' else ppal$unts
   
-  
+  ## Colour limits
+  lims <- quantile(abs(values(anul, mat = FALSE)), qntl, na.rm = TRUE) |> unname() |> signif(2)
+  lims <- c(-lims, lims)
   
 }
 
