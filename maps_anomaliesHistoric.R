@@ -283,5 +283,8 @@ make.map.anul <- function(anul, vari, rela = FALSE){
   lims <- quantile(abs(values(anul, mat = FALSE)), qntl, na.rm = TRUE) |> unname() |> signif(2)
   lims <- c(-lims, lims)
   
+  ## Raster to table (only sea cells)
+  tble <- as.data.frame(anul, xy = TRUE, na.rm = TRUE) |> setNames(c('x', 'y', 'valu'))
+  
 }
 
