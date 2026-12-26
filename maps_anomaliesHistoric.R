@@ -264,6 +264,10 @@ make.map <- function(avrg, vari, rela = FALSE){
 
 # Función para hacer el mapa del promedio de los 12 meses -----------------
 
+anul <- avgs$anul
+vari <- 'thetao'
+rela <- FALSE
+
 make.map.anul <- function(anul, vari, rela = FALSE){
   
   
