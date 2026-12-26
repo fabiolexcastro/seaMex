@@ -312,8 +312,11 @@ make.map.anul <- function(anul, vari, rela = FALSE){
       plot.caption = element_text(hjust = 0, colour = 'grey30', size = 9)
     )
 
-  
-    
+  ## To write the map
+  sufx <- if(rela) 'anompct' else 'anom'
+  dir_create(dout)
+  ggsave(glue('{dout}/{vari}_{sufx}_mean{min(prdo)}-{max(prdo)}_ref{min(refp)}-{max(refp)}_mean.png'), gmap, width = 7, height = 7.5, dpi = 300)
+  return(gmap)
   
 }
 
