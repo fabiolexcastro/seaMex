@@ -196,4 +196,14 @@ calc.avrg.mnth <- function(file, vari, rela = FALSE){
 # To make the map 12 months + average -------------------------------------
 avgs <- calc.avrg.mnth(file = fles$fles[1], vari = fles$vari[1], rela = fles$rela)
 
+avrg <- avgs[[1]]
+vari <- 'thetao'
+rela <- FALSE
 
+make.map <- function(avrg, vari, rela = FALSE){
+  
+
+  
+
+  
+}
