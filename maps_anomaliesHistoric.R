@@ -302,7 +302,15 @@ make.map.anul <- function(anul, vari, rela = FALSE){
     coord_sf(xlim = extn[1:2], ylim = extn[3:4], expand = FALSE) +
     annotation_scale(location = 'bl', width_hint = 0.3, text_cex = 0.7) +
     annotation_north_arrow(location = 'tr', which_north = 'true', height = unit(1, 'cm'), width = unit(1, 'cm'), style = north_arrow_fancy_orienteering) +
-    labs(title = glue('Anomalía media de {ppal$labl}'), subtitle = sbtl, caption = capt, x = NULL, y = NULL) 
+    labs(title = glue('Anomalía media de {ppal$labl}'), subtitle = sbtl, caption = capt, x = NULL, y = NULL) +
+    theme_bw(base_size = 14) +
+    theme(
+      panel.grid = element_blank(),
+      axis.text = element_text(size = 8),
+      legend.key.height = unit(2, 'cm'),
+      plot.subtitle = element_text(colour = 'grey30', size = 11),
+      plot.caption = element_text(hjust = 0, colour = 'grey30', size = 9)
+    )
 
   
     
